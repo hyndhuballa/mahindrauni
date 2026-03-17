@@ -45,3 +45,9 @@ def generate_explanation(epi, genomic, therapeutic):
     explanation.append("Therapeutic data is based on active clinical trials")
 
     return explanation
+def calculate_risk(classification, epi):
+    if classification["transmission"] == "airborne":
+        return "HIGH"
+    if classification["transmission"] == "mosquito-borne":
+        return "MEDIUM"
+    return "LOW"

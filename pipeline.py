@@ -5,7 +5,7 @@ from connectors.genomic import get_genomic_data
 from connectors.therapeutic import get_therapeutic_data
 from connectors.classification import get_classification_data
 # from medfusion_integrated.medfusion.backend.intelligence import generate_summary, generate_insights, generate_explanation
-from intelligence import generate_summary, generate_insights, generate_explanation
+from intelligence import calculate_risk, generate_summary, generate_insights, generate_explanation
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -30,5 +30,6 @@ def run_pipeline(disease: str):
         "genomic": genomic,
         "therapeutic": therapeutic,
         "classification": classification,
+        "risk_level": calculate_risk(classification, epi),
         "last_updated": datetime.utcnow().isoformat()
     }
